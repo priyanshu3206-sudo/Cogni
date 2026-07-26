@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', 'Playfair Display', Georgia, serif;
+
+  /* Warm Cream Color System - Main backgrounds & borders */
+  --color-brand-cream-50: #FDFCF8;      /* Primary Page Background */
+  --color-brand-cream-100: #F8F9F5;     /* Secondary Card Background */
+  --color-brand-cream-200: #E8EDE9;     /* Soft Border */
+  --color-brand-cream-300: #D7DED8;     /* Medium Border */
+  --color-brand-cream-400: #B5BEB7;     /* Muted Border */
+
+  /* Sage Green Color System - Primary Brand & Interactive Actions */
+  --color-brand-sage-50: #F4F7F5;       /* Lightest Sage */
+  --color-brand-sage-100: #E8EDE9;      /* Light Sage */
+  --color-brand-sage-200: #CBDACE;      /* Soft Sage (Selected Background/Hover) */
+  --color-brand-sage-300: #A7C1AF;      /* Medium Sage */
+  --color-brand-sage-400: #88A090;      /* Muted Sage (Main brand sage) */
+  --color-brand-sage-500: #4A5D50;      /* Primary dark/action CTA background */
+  --color-brand-sage-600: #4A5D50;      /* Keep mapped for compatibility */
+  --color-brand-sage-700: #3B4B41;      /* Dark Sage (Button Hover) */
+  --color-brand-sage-800: #2C3831;      /* Very Dark Sage (Button Active) */
+  --color-brand-sage-950: #1D2520;      /* Deepest Sage */
+
+  /* Sky Blue System - Secondary Accents */
+  --color-brand-blue-50: rgba(168, 198, 208, 0.10);
+  --color-brand-blue-100: rgba(168, 198, 208, 0.20);
+  --color-brand-blue-500: #A8C6D0;      /* Main Sky Slate Blue */
+
+  /* Peach / Coral System - Emotional Accents */
+  --color-brand-coral-50: rgba(242, 210, 189, 0.05);
+  --color-brand-coral-100: rgba(242, 210, 189, 0.20);
+  --color-brand-coral-200: #F2D2BD;     /* Main Peach */
+  --color-brand-coral-500: #E09D70;     /* Strong Peach */
+  --color-brand-coral-600: #C98253;     /* Deep Coral */
+}
+
+/* Custom Keyframe Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slowPulse {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Custom utility classes in Tailwind v4 */
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-slow {
+  animation: slowPulse 4s ease-in-out infinite;
+}
+
+/* Base resets & theme styles */
+body {
+  font-family: var(--font-sans);
+  color: #2D3436;
+  overflow-x: hidden;
+  transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), var(--font-sans);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Dynamic glow spot */
+.ambient-glow {
+  position: absolute;
+  width: 40vw;
+  height: 40vw;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  transition: all 1s ease-in-out;
+}
+
+/* Text highlighting transitions */
+.highlight-word {
+  display: inline-block;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  border-radius: 4px;
+}
+
+.highlight-word.active {
+  background-color: var(--color-brand-sage-200);
+  color: var(--color-brand-sage-950);
+}
+
+.dark .highlight-word.active {
+  background-color: var(--color-brand-sage-800);
+  color: var(--color-brand-sage-100);
+}
